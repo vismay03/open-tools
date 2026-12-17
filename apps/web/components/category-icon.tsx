@@ -1,0 +1,29 @@
+import {
+  Code2,
+  FileStack,
+  FileText,
+  Image as ImageIcon,
+  Wrench,
+} from "lucide-react";
+import type { ToolCategory } from "@workspace/tool-registry";
+
+export function CategoryIcon({
+  iconName,
+  className = "h-8 w-8 text-primary",
+}: {
+  iconName: ToolCategory["iconName"];
+  className?: string;
+}) {
+  switch (iconName) {
+    case "Code2":
+      return <Code2 className={className} />;
+    case "FileStack":
+      return <FileStack className={className} />;
+    case "Image":
+      return <ImageIcon className={className} />;
+    case "FileText":
+      return <FileText className={className} />;
+    case "Wrench":
+      return <Wrench className={className} />;
+  }
+}
