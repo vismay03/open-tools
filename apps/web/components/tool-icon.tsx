@@ -9,6 +9,7 @@ import {
   Briefcase,
   Calculator,
   CalendarClock,
+  Camera,
   CaseSensitive,
   ClipboardCheck,
   Clock,
@@ -28,6 +29,7 @@ import {
   FileText,
   Fingerprint,
   GitCompareArrows,
+  Globe,
   ImageDown,
   KeyRound,
   Layers,
@@ -52,8 +54,10 @@ import {
   SquareRoundCorner,
   SwatchBook,
   Target,
+  Terminal,
   TrendingUp,
   Type,
+  Variable,
   Wallet,
   Wrench,
 } from "lucide-react";
@@ -69,6 +73,13 @@ export const CATEGORY_ACCENTS: Record<
     iconBg:
       "bg-indigo-500/10 text-indigo-600 ring-indigo-500/20 dark:bg-indigo-400/15 dark:text-indigo-300",
     borderHover: "hover:border-indigo-500/40",
+  },
+  "api-tools": {
+    badge:
+      "bg-cyan-500/10 text-cyan-700 dark:bg-cyan-400/15 dark:text-cyan-300",
+    iconBg:
+      "bg-cyan-500/10 text-cyan-700 ring-cyan-500/20 dark:bg-cyan-400/15 dark:text-cyan-300",
+    borderHover: "hover:border-cyan-500/40",
   },
   "pdf-tools": {
     badge:
@@ -142,6 +153,20 @@ export function ToolIcon({
       return <FileSpreadsheet className={className} />;
     case "css-design-studio":
       return <Palette className={className} />;
+    case "code-snap":
+      return <Camera className={className} />;
+    case "http-request-builder":
+      return <Globe className={className} />;
+    case "api-response-comparison":
+      return <GitCompareArrows className={className} />;
+    case "jwt-inspector":
+      return <KeyRound className={className} />;
+    case "openapi-explorer":
+      return <Terminal className={className} />;
+    case "environment-manager":
+      return <Variable className={className} />;
+    case "api-doc-generator":
+      return <FileText className={className} />;
     case "pdf-merge":
       return <FilePlus2 className={className} />;
     case "pdf-split":

@@ -1,5 +1,7 @@
 "use client";
 
+import { ApiDocGeneratorTool } from "@/components/tools/api-doc-generator-tool";
+import { ApiResponseComparisonTool } from "@/components/tools/api-response-comparison-tool";
 import { Base64Tool } from "@/components/tools/base64-tool";
 import { BaseConverterTool } from "@/components/tools/base-converter-tool";
 import {
@@ -15,6 +17,7 @@ import {
   SalaryConverterTool,
 } from "@/components/tools/business-calculators-tool";
 import { BusinessDocBuilder } from "@/components/tools/business-doc-builder";
+import { CodeSnapTool } from "@/components/tools/code-snap-tool";
 import { ColorContrastTool } from "@/components/tools/color-contrast-tool";
 import { CronParserTool } from "@/components/tools/cron-parser-tool";
 import { CssDesignStudioTool } from "@/components/tools/css-design-studio-tool";
@@ -41,17 +44,21 @@ import {
   SpacingCalculatorTool,
   TypeScaleTool,
 } from "@/components/tools/design-typography-spacing";
+import { EnvironmentManagerTool } from "@/components/tools/environment-manager-tool";
 import { FaviconGeneratorTool } from "@/components/tools/favicon-generator-tool";
 import { HashGeneratorTool } from "@/components/tools/hash-generator-tool";
+import { HttpRequestBuilderTool } from "@/components/tools/http-request-builder-tool";
 import { ImageCompressorTool } from "@/components/tools/image-compressor-tool";
 import { ImageEditorTool } from "@/components/tools/image-editor-tool";
 import { ImagesToPdfTool } from "@/components/tools/images-to-pdf-tool";
 import { JsonFormatterTool } from "@/components/tools/json-formatter-tool";
 import { JsonToTypescriptTool } from "@/components/tools/json-to-typescript-tool";
 import { JwtDecoderTool } from "@/components/tools/jwt-decoder-tool";
+import { JwtInspectorTool } from "@/components/tools/jwt-inspector-tool";
 import { LoremDummyTool } from "@/components/tools/lorem-dummy-tool";
 import { MarkdownPreviewerTool } from "@/components/tools/markdown-previewer-tool";
 import { OgCardMakerTool } from "@/components/tools/og-card-maker-tool";
+import { OpenApiExplorerTool } from "@/components/tools/openapi-explorer-tool";
 import { PdfInvoiceTool } from "@/components/tools/pdf-invoice-tool";
 import { PdfMergeTool } from "@/components/tools/pdf-merge-tool";
 import { PdfMetadataWatermarkTool } from "@/components/tools/pdf-metadata-watermark-tool";
@@ -90,6 +97,20 @@ export function ToolWorkbench({ slug }: { slug: string }) {
       return <CsvJsonTool />;
     case "css-design-studio":
       return <CssDesignStudioTool />;
+    case "code-snap":
+      return <CodeSnapTool />;
+    case "http-request-builder":
+      return <HttpRequestBuilderTool />;
+    case "api-response-comparison":
+      return <ApiResponseComparisonTool />;
+    case "jwt-inspector":
+      return <JwtInspectorTool />;
+    case "openapi-explorer":
+      return <OpenApiExplorerTool />;
+    case "environment-manager":
+      return <EnvironmentManagerTool />;
+    case "api-doc-generator":
+      return <ApiDocGeneratorTool />;
     case "pdf-merge":
       return <PdfMergeTool />;
     case "pdf-split":

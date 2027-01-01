@@ -107,7 +107,7 @@ export default async function ToolOpenGraphImage({
             fontWeight: 600,
           }}
         >
-          <span>ToolPlatform</span>
+          <span>OpenTools</span>
           <span>/tools/{slug}</span>
         </div>
       </div>

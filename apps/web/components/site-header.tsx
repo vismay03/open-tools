@@ -73,7 +73,7 @@ export function SiteHeader() {
             className={buttonVariants({
               variant: "default",
               size: "sm",
-              className: "hidden sm:inline-flex",
+              className: "hidden sm:inline-flex text-white!",
             })}
           >
             Explore Tools

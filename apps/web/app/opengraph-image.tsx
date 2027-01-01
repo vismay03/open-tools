@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { getPublishedTools, TOOL_CATEGORIES } from "@workspace/tool-registry";
 
-export const alt = "ToolPlatform — Free Browser-Only Online Utilities";
+export const alt = "OpenTools — Free Browser-Only Online Utilities";
 export const size = {
   width: 1200,
   height: 630,
@@ -79,7 +79,7 @@ export default function OpenGraphImage() {
             fontWeight: 600,
           }}
         >
-          <span>ToolPlatform</span>
+          <span>OpenTools</span>
           <span>100% Client-Side Privacy</span>
         </div>
       </div>

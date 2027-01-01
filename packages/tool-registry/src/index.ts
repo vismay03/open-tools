@@ -1,5 +1,6 @@
 export type ToolCategorySlug =
   | "developer-tools"
+  | "api-tools"
   | "pdf-tools"
   | "business-tools"
   | "design-tools"
@@ -13,6 +14,7 @@ export interface ToolCategory {
   description: string;
   iconName:
     | "Code2"
+    | "Globe"
     | "FileStack"
     | "Briefcase"
     | "Palette"
@@ -38,6 +40,12 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
     name: "Developer Tools",
     description: "Tools for developers",
     iconName: "Code2",
+  },
+  {
+    slug: "api-tools",
+    name: "API Tools",
+    description: "Build HTTP requests, inspect JWTs, OpenAPI, and API docs",
+    iconName: "Globe",
   },
   {
     slug: "pdf-tools",
@@ -177,6 +185,76 @@ export const TOOLS: ToolDefinition[] = [
     published: true,
     browserOnly: true,
     keywords: ["css", "gradient", "shadow", "glassmorphism", "backdrop", "design"],
+  },
+  {
+    slug: "code-snap",
+    name: "Code Snap",
+    description: "Turn code snippets into shareable 2x PNG and SVG screenshots",
+    category: "developer-tools",
+    popular: false,
+    published: true,
+    browserOnly: true,
+    keywords: ["code", "snap", "screenshot", "carbon", "ray", "snippet", "png", "svg"],
+  },
+  {
+    slug: "http-request-builder",
+    name: "HTTP Request Builder",
+    description: "Compose HTTP requests, interpolate {{env}} vars, send via fetch, and export cURL",
+    category: "api-tools",
+    popular: false,
+    published: true,
+    browserOnly: true,
+    keywords: ["http", "rest", "api", "fetch", "curl", "request", "headers"],
+  },
+  {
+    slug: "api-response-comparison",
+    name: "API Response Comparison",
+    description: "Compare two JSON or text API payloads with structural path diffs",
+    category: "api-tools",
+    popular: false,
+    published: true,
+    browserOnly: true,
+    keywords: ["api", "response", "diff", "compare", "json diff", "payload"],
+  },
+  {
+    slug: "jwt-inspector",
+    name: "JWT Inspector",
+    description: "Decode, audit claims, sign, and verify HMAC JWT tokens locally",
+    category: "api-tools",
+    popular: false,
+    published: true,
+    browserOnly: true,
+    keywords: ["jwt", "inspector", "claims", "hs256", "sign", "verify", "security"],
+  },
+  {
+    slug: "openapi-explorer",
+    name: "OpenAPI Explorer",
+    description: "Browse OpenAPI 3.x / Swagger endpoints, schemas, and cURL snippets",
+    category: "api-tools",
+    popular: false,
+    published: true,
+    browserOnly: true,
+    keywords: ["openapi", "swagger", "spec", "endpoints", "schema", "api"],
+  },
+  {
+    slug: "environment-manager",
+    name: "Environment Manager",
+    description: "Manage local {{env}} variables, mask secrets, and import/export .env",
+    category: "api-tools",
+    popular: false,
+    published: true,
+    browserOnly: true,
+    keywords: ["env", "environment", "variables", "dotenv", "secrets", "api"],
+  },
+  {
+    slug: "api-doc-generator",
+    name: "API Documentation Generator",
+    description: "Generate clean Markdown and HTML API docs from OpenAPI or endpoints",
+    category: "api-tools",
+    popular: false,
+    published: true,
+    browserOnly: true,
+    keywords: ["api docs", "documentation", "openapi", "markdown", "html", "reference"],
   },
   {
     slug: "pdf-merge",

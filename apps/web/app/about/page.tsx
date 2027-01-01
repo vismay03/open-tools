@@ -10,9 +10,9 @@ import { Card, CardContent } from "@/components/ui/card";
 import { absoluteUrl, buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "About ToolPlatform — Privacy-First Browser Architecture",
+  title: "About OpenTools — Privacy-First Browser Architecture",
   description:
-    "Learn how ToolPlatform runs all developer, PDF, design, image, and business utilities 100% locally in your browser with zero server uploads.",
+    "Learn how OpenTools runs all developer, PDF, design, image, and business utilities 100% locally in your browser with zero server uploads.",
   path: "/about",
   keywords: ["client-side privacy", "zero upload tools", "browser web apis"],
 });
@@ -41,7 +41,7 @@ const pillars = [
 const faqs = [
   {
     q: "Are my files or sensitive tokens uploaded to a server?",
-    a: "No. Every tool on ToolPlatform executes locally in your browser tab using JavaScript and native Web APIs. Your files, JSON payloads, and JWTs never leave your device.",
+    a: "No. Every tool on OpenTools executes locally in your browser tab using JavaScript and native Web APIs. Your files, JSON payloads, and JWTs never leave your device.",
   },
   {
     q: "Do I need an account or subscription to use the tools?",
@@ -59,7 +59,7 @@ export default function AboutPage() {
     "@graph": [
       {
         "@type": "AboutPage",
-        name: "About ToolPlatform",
+        name: "About OpenTools",
         url: absoluteUrl("/about"),
       },
       {
@@ -87,7 +87,7 @@ export default function AboutPage() {
             Built to run 100% in your browser
           </h1>
           <p className="mt-4 text-muted-foreground">
-            ToolPlatform is a privacy-first suite of developer, PDF, business,
+            OpenTools is a privacy-first suite of developer, PDF, business,
             design, image, text, and everyday utilities. Every tool is implemented
             as client-side JavaScript so sensitive tokens, schemas, and files
             stay on your machine.

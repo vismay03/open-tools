@@ -149,7 +149,7 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {TOOL_CATEGORIES.map((category) => {
               const count = getToolsByCategory(category.slug).length;
               const accent = CATEGORY_ACCENTS[category.slug];

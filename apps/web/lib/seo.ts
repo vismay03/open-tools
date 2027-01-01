@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 
-export const SITE_NAME = "ToolPlatform";
+export const SITE_NAME = "OpenTools";
 export const SITE_DEFAULT_TITLE =
-  "ToolPlatform — Free Browser-Only Developer, PDF, Design & Business Tools";
+  "OpenTools — Free Browser-Only Developer, PDF, Design & Business Tools";
 export const SITE_DESCRIPTION =
-  "61 fast, free, privacy-first online tools for developers, PDFs, design, images, text, and business finance. Everything runs 100% locally in your browser with zero server uploads.";
+  "68 fast, free, privacy-first online tools for developers, APIs, PDFs, design, images, text, and business finance. Everything runs 100% locally in your browser with zero server uploads.";
 
 export function getSiteUrl(): string {
   const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();

@@ -3,6 +3,7 @@ import {
   Code2,
   FileStack,
   FileText,
+  Globe,
   Image as ImageIcon,
   Palette,
   Wrench,
@@ -19,6 +20,8 @@ export function CategoryIcon({
   switch (iconName) {
     case "Code2":
       return <Code2 className={className} />;
+    case "Globe":
+      return <Globe className={className} />;
     case "FileStack":
       return <FileStack className={className} />;
     case "Briefcase":
