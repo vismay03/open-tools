@@ -8,13 +8,13 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-const SAMPLE_LEFT = `name=ToolPlatform
+const SAMPLE_LEFT = `name=OpenTools
 mode=server
 port=3000
 analytics=true
 theme=light`;
 
-const SAMPLE_RIGHT = `name=ToolPlatform
+const SAMPLE_RIGHT = `name=OpenTools
 mode=browser-only
 port=3000
 privacy=strict

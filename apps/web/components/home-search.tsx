@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Search } from "lucide-react";
-import { searchTools } from "@workspace/tool-registry";
+import { getPublishedTools, searchTools } from "@workspace/tool-registry";
 
 import { CATEGORY_ACCENTS, ToolIcon } from "@/components/tool-icon";
 import { Button } from "@/components/ui/button";
@@ -13,6 +13,7 @@ export function HomeSearch() {
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [focused, setFocused] = useState(false);
+  const totalCount = useMemo(() => getPublishedTools().length, []);
 
   const matches = useMemo(() => {
     if (!query.trim()) return [];
@@ -47,7 +48,7 @@ export function HomeSearch() {
             onFocus={() => setFocused(true)}
             onBlur={() => setTimeout(() => setFocused(false), 150)}
             className="h-10 w-full bg-transparent px-3 text-sm outline-none placeholder:text-muted-foreground"
-            placeholder="Search 15 browser tools (JSON, JWT, Regex, SVG, Diff)..."
+            placeholder={`Search ${totalCount} browser tools (JSON, PDF, ZIP, CSS, PII)...`}
             aria-label="Search tools"
           />
         </div>

@@ -17,7 +17,7 @@ import { CopyButton } from "@/components/tools/copy-button";
 
 export function UrlEncoderParserTool() {
   const [urlInput, setUrlInput] = useState(
-    "https://toolplatform.dev/tools/url-encoder-parser?utm_source=browser&q=hello+world#preview"
+    "https://OpenTools.dev/tools/url-encoder-parser?utm_source=browser&q=hello+world#preview"
   );
 
   const [codecInput, setCodecInput] = useState(

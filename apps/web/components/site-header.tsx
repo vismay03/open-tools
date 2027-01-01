@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, Sparkles } from "lucide-react";
 
+import { BuyMeACoffeeButton } from "@/components/buy-me-a-coffee";
 import { CommandSearch } from "@/components/command-search";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { buttonVariants } from "@/components/ui/button";
@@ -33,7 +34,7 @@ export function SiteHeader() {
               <Sparkles className="h-4 w-4" />
             </span>
             <span className="text-lg font-bold tracking-tight">
-              ToolPlatform
+              OpenTools
             </span>
           </Link>
 
@@ -47,11 +48,10 @@ export function SiteHeader() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`rounded-full px-3.5 py-1 text-xs font-medium transition-colors ${
-                    active
+                  className={`rounded-full px-3.5 py-1 text-xs font-medium transition-colors ${active
                       ? "bg-background text-foreground shadow-xs"
                       : "text-muted-foreground hover:text-foreground"
-                  }`}
+                    }`}
                 >
                   {item.label}
                 </Link>
@@ -63,6 +63,10 @@ export function SiteHeader() {
         <div className="flex items-center gap-2">
           <CommandSearch />
           <ThemeToggle />
+
+          <div className="hidden md:inline-flex">
+            <BuyMeACoffeeButton />
+          </div>
 
           <Link
             href="/tools"
@@ -84,7 +88,7 @@ export function SiteHeader() {
             </SheetTrigger>
             <SheetContent side="right">
               <SheetHeader>
-                <SheetTitle>ToolPlatform</SheetTitle>
+                <SheetTitle>OpenTools</SheetTitle>
               </SheetHeader>
               <div className="flex flex-col gap-2 px-4">
                 {NAV_ITEMS.map((item) => (
@@ -96,6 +100,9 @@ export function SiteHeader() {
                     {item.label}
                   </Link>
                 ))}
+                <div className="pt-2">
+                  <BuyMeACoffeeButton />
+                </div>
               </div>
             </SheetContent>
           </Sheet>

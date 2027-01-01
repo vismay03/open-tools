@@ -18,13 +18,13 @@ export const REGEX_PRESETS = [
     name: "Email",
     pattern: "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}",
     flags: "g",
-    sample: "Contact support@toolplatform.dev or admin@example.org for help.",
+    sample: "Contact support@OpenTools.dev or admin@example.org for help.",
   },
   {
     name: "URL",
     pattern: "https?://[\\w.-]+(?:\\.[\\w.-]+)+(?:/[^\\s]*)?",
     flags: "g",
-    sample: "Visit https://toolplatform.dev/tools/regex-tester or http://localhost:3000.",
+    sample: "Visit https://OpenTools.dev/tools/regex-tester or http://localhost:3000.",
   },
   {
     name: "UUID v4",

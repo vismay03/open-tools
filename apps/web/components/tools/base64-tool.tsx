@@ -11,7 +11,7 @@ import { CopyButton } from "@/components/tools/copy-button";
 export function Base64Tool() {
   const [mode, setMode] = useState<"encode" | "decode">("encode");
   const [urlSafe, setUrlSafe] = useState(false);
-  const [input, setInput] = useState("Hello from ToolPlatform! 🚀");
+  const [input, setInput] = useState("Hello from OpenTools! 🚀");
   const [fileError, setFileError] = useState<string | null>(null);
 
   const result = useMemo(() => {

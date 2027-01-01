@@ -1,36 +1,53 @@
 import type { MetadataRoute } from "next";
-import { getPublishedTools } from "@workspace/tool-registry";
+import { TOOL_CATEGORIES, getPublishedTools } from "@workspace/tool-registry";
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+import { absoluteUrl } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const toolUrls = getPublishedTools().map((tool) => ({
-    url: `${baseUrl}/tools/${tool.slug}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.8,
+  const lastModified = new Date("2027-01-01T00:00:00.000Z");
+
+  const categoryUrls: MetadataRoute.Sitemap = TOOL_CATEGORIES.map(
+    (category) => ({
+      url: absoluteUrl(`/categories/${category.slug}`),
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.85,
+    })
+  );
+
+  const toolUrls: MetadataRoute.Sitemap = getPublishedTools().map((tool) => ({
+    url: absoluteUrl(`/tools/${tool.slug}`),
+    lastModified,
+    changeFrequency: "monthly",
+    priority: tool.popular ? 0.9 : 0.8,
   }));
 
   return [
     {
-      url: baseUrl,
+      url: absoluteUrl("/"),
+      lastModified,
       changeFrequency: "weekly",
       priority: 1,
     },
     {
-      url: `${baseUrl}/tools`,
+      url: absoluteUrl("/tools"),
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.95,
+    },
+    {
+      url: absoluteUrl("/categories"),
+      lastModified,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/categories`,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/about`,
+      url: absoluteUrl("/about"),
+      lastModified,
       changeFrequency: "monthly",
       priority: 0.5,
     },
+    ...categoryUrls,
     ...toolUrls,
   ];
 }

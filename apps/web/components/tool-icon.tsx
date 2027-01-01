@@ -1,30 +1,60 @@
 import {
+  ALargeSmall,
+  AppWindow,
+  BadgeDollarSign,
+  BarChart3,
   Binary,
+  Blend,
   Braces,
+  Briefcase,
   Calculator,
   CalendarClock,
   CaseSensitive,
+  ClipboardCheck,
   Clock,
   Contrast,
+  DollarSign,
+  Droplet,
+  Eye,
+  EyeOff,
+  FileArchive,
   FileBadge2,
+  FileCheck2,
   FileCode2,
   FileImage,
   FilePlus2,
+  FileSearch,
   FileSpreadsheet,
   FileText,
   Fingerprint,
   GitCompareArrows,
   ImageDown,
   KeyRound,
+  Layers,
+  LayoutTemplate,
   Link2,
   ListPlus,
+  Megaphone,
+  MousePointerClick,
+  PackageCheck,
+  Palette,
+  Pipette,
+  Receipt,
   Regex,
   RotateCw,
+  Ruler,
   Scale,
   Scissors,
   Shapes,
   ShieldCheck,
   SlidersHorizontal,
+  Sparkles,
+  SquareRoundCorner,
+  SwatchBook,
+  Target,
+  TrendingUp,
+  Type,
+  Wallet,
   Wrench,
 } from "lucide-react";
 import type { ToolCategorySlug } from "@workspace/tool-registry";
@@ -46,6 +76,20 @@ export const CATEGORY_ACCENTS: Record<
     iconBg:
       "bg-rose-500/10 text-rose-600 ring-rose-500/20 dark:bg-rose-400/15 dark:text-rose-300",
     borderHover: "hover:border-rose-500/40",
+  },
+  "business-tools": {
+    badge:
+      "bg-sky-500/10 text-sky-700 dark:bg-sky-400/15 dark:text-sky-300",
+    iconBg:
+      "bg-sky-500/10 text-sky-700 ring-sky-500/20 dark:bg-sky-400/15 dark:text-sky-300",
+    borderHover: "hover:border-sky-500/40",
+  },
+  "design-tools": {
+    badge:
+      "bg-fuchsia-500/10 text-fuchsia-700 dark:bg-fuchsia-400/15 dark:text-fuchsia-300",
+    iconBg:
+      "bg-fuchsia-500/10 text-fuchsia-700 ring-fuchsia-500/20 dark:bg-fuchsia-400/15 dark:text-fuchsia-300",
+    borderHover: "hover:border-fuchsia-500/40",
   },
   "image-tools": {
     badge:
@@ -96,6 +140,8 @@ export function ToolIcon({
       return <CalendarClock className={className} />;
     case "csv-json-converter":
       return <FileSpreadsheet className={className} />;
+    case "css-design-studio":
+      return <Palette className={className} />;
     case "pdf-merge":
       return <FilePlus2 className={className} />;
     case "pdf-split":
@@ -106,6 +152,38 @@ export function ToolIcon({
       return <FileImage className={className} />;
     case "pdf-metadata-watermark":
       return <FileBadge2 className={className} />;
+    case "pdf-invoice-generator":
+      return <Receipt className={className} />;
+    case "receipt-generator":
+      return <ClipboardCheck className={className} />;
+    case "quote-generator":
+      return <FileCheck2 className={className} />;
+    case "simple-bill-generator":
+      return <Wallet className={className} />;
+    case "expense-report-generator":
+      return <Briefcase className={className} />;
+    case "packing-slip-generator":
+      return <PackageCheck className={className} />;
+    case "profit-margin-calculator":
+      return <Calculator className={className} />;
+    case "markup-calculator":
+      return <BadgeDollarSign className={className} />;
+    case "break-even-calculator":
+      return <BarChart3 className={className} />;
+    case "revenue-calculator":
+      return <TrendingUp className={className} />;
+    case "commission-calculator":
+      return <DollarSign className={className} />;
+    case "salary-converter":
+      return <Clock className={className} />;
+    case "roi-calculator":
+      return <TrendingUp className={className} />;
+    case "roas-calculator":
+      return <Megaphone className={className} />;
+    case "conversion-rate-calculator":
+      return <Target className={className} />;
+    case "ctr-calculator":
+      return <MousePointerClick className={className} />;
     case "image-compressor":
       return <ImageDown className={className} />;
     case "image-editor":
@@ -114,6 +192,38 @@ export function ToolIcon({
       return <Shapes className={className} />;
     case "color-contrast-checker":
       return <Contrast className={className} />;
+    case "color-picker":
+      return <Pipette className={className} />;
+    case "palette-generator":
+      return <SwatchBook className={className} />;
+    case "gradient-generator":
+      return <Blend className={className} />;
+    case "shadow-generator":
+      return <Layers className={className} />;
+    case "border-radius-generator":
+      return <SquareRoundCorner className={className} />;
+    case "type-scale-generator":
+      return <ALargeSmall className={className} />;
+    case "font-pairing":
+      return <Type className={className} />;
+    case "font-preview":
+      return <CaseSensitive className={className} />;
+    case "svg-viewer":
+      return <Eye className={className} />;
+    case "svg-optimizer":
+      return <Sparkles className={className} />;
+    case "svg-inspector":
+      return <FileSearch className={className} />;
+    case "spacing-calculator":
+      return <Ruler className={className} />;
+    case "text-shadow-generator":
+      return <Type className={className} />;
+    case "glassmorphism-generator":
+      return <Droplet className={className} />;
+    case "favicon-generator":
+      return <AppWindow className={className} />;
+    case "og-card-maker":
+      return <LayoutTemplate className={className} />;
     case "text-utilities":
       return <CaseSensitive className={className} />;
     case "text-diff":
@@ -122,6 +232,8 @@ export function ToolIcon({
       return <FileText className={className} />;
     case "lorem-dummy-generator":
       return <ListPlus className={className} />;
+    case "pii-redactor":
+      return <EyeOff className={className} />;
     case "uuid-password-generator":
       return <ShieldCheck className={className} />;
     case "timestamp-converter":
@@ -130,6 +242,8 @@ export function ToolIcon({
       return <Calculator className={className} />;
     case "unit-converter":
       return <Scale className={className} />;
+    case "zip-archive-tool":
+      return <FileArchive className={className} />;
     default:
       return <Wrench className={className} />;
   }

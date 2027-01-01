@@ -156,7 +156,7 @@ export function markdownToHtml(markdown: string): string {
   return out.join("\n");
 }
 
-export const SAMPLE_MARKDOWN = `# ToolPlatform Markdown Preview
+export const SAMPLE_MARKDOWN = `# OpenTools Markdown Preview
 
 Write **Markdown** on the left and inspect live *HTML* on the right — 100% in your browser.
 

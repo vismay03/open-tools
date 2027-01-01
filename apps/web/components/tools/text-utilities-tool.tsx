@@ -29,7 +29,7 @@ const TRANSFORMS: { label: string; mode: TextTransform }[] = [
 
 export function TextUtilitiesTool() {
   const [text, setText] = useState(
-    "ToolPlatform runs 100% locally in your browser.\nFast, private, and free."
+    "OpenTools runs 100% locally in your browser.\nFast, private, and free."
   );
 
   const stats = useMemo(() => analyzeText(text), [text]);

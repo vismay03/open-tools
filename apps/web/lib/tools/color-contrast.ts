@@ -10,6 +10,12 @@ export interface HslColor {
   l: number;
 }
 
+export interface HsvColor {
+  h: number;
+  s: number;
+  v: number;
+}
+
 export interface ContrastEvaluation {
   ratio: number;
   aaNormal: boolean;
@@ -87,6 +93,134 @@ export function rgbToHsl({ r, g, b }: RgbColor): HslColor {
     s: Math.round(s * 100),
     l: Math.round(l * 100),
   };
+}
+
+export function hslToRgb({ h, s, l }: HslColor): RgbColor {
+  const hn = (((h % 360) + 360) % 360) / 360;
+  const sn = Math.max(0, Math.min(100, s)) / 100;
+  const ln = Math.max(0, Math.min(100, l)) / 100;
+
+  if (sn === 0) {
+    const val = Math.round(ln * 255);
+    return { r: val, g: val, b: val };
+  }
+
+  const hueToRgb = (p: number, q: number, tInput: number) => {
+    let t = tInput;
+    if (t < 0) t += 1;
+    if (t > 1) t -= 1;
+    if (t < 1 / 6) return p + (q - p) * 6 * t;
+    if (t < 1 / 2) return q;
+    if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+    return p;
+  };
+
+  const q = ln < 0.5 ? ln * (1 + sn) : ln + sn - ln * sn;
+  const p = 2 * ln - q;
+  return {
+    r: Math.round(hueToRgb(p, q, hn + 1 / 3) * 255),
+    g: Math.round(hueToRgb(p, q, hn) * 255),
+    b: Math.round(hueToRgb(p, q, hn - 1 / 3) * 255),
+  };
+}
+
+export function rgbToHsv({ r, g, b }: RgbColor): HsvColor {
+  const rn = r / 255;
+  const gn = g / 255;
+  const bn = b / 255;
+  const max = Math.max(rn, gn, bn);
+  const min = Math.min(rn, gn, bn);
+  const d = max - min;
+
+  let h = 0;
+  if (d !== 0) {
+    if (max === rn) h = ((gn - bn) / d) % 6;
+    else if (max === gn) h = (bn - rn) / d + 2;
+    else h = (rn - gn) / d + 4;
+    h = Math.round(h * 60);
+    if (h < 0) h += 360;
+  }
+
+  const s = max === 0 ? 0 : Math.round((d / max) * 100);
+  const v = Math.round(max * 100);
+  return { h, s, v };
+}
+
+export function hsvToRgb({ h, s, v }: HsvColor): RgbColor {
+  const hn = ((h % 360) + 360) % 360;
+  const sn = Math.max(0, Math.min(100, s)) / 100;
+  const vn = Math.max(0, Math.min(100, v)) / 100;
+
+  const c = vn * sn;
+  const x = c * (1 - Math.abs(((hn / 60) % 2) - 1));
+  const m = vn - c;
+
+  let rp = 0;
+  let gp = 0;
+  let bp = 0;
+  if (hn < 60) [rp, gp, bp] = [c, x, 0];
+  else if (hn < 120) [rp, gp, bp] = [x, c, 0];
+  else if (hn < 180) [rp, gp, bp] = [0, c, x];
+  else if (hn < 240) [rp, gp, bp] = [0, x, c];
+  else if (hn < 300) [rp, gp, bp] = [x, 0, c];
+  else [rp, gp, bp] = [c, 0, x];
+
+  return {
+    r: Math.round((rp + m) * 255),
+    g: Math.round((gp + m) * 255),
+    b: Math.round((bp + m) * 255),
+  };
+}
+
+export interface ColorHarmonies {
+  complementary: string[];
+  analogous: string[];
+  triadic: string[];
+  splitComplementary: string[];
+  tetradic: string[];
+}
+
+export function generateColorHarmonies(hex: string): ColorHarmonies {
+  const rgb = hexToRgb(hex) ?? { r: 79, g: 70, b: 229 };
+  const hsl = rgbToHsl(rgb);
+  const shift = (deg: number) =>
+    rgbToHex(hslToRgb({ h: (hsl.h + deg + 360) % 360, s: hsl.s, l: hsl.l }));
+
+  return {
+    complementary: [shift(0), shift(180)],
+    analogous: [shift(-30), shift(0), shift(30)],
+    triadic: [shift(0), shift(120), shift(240)],
+    splitComplementary: [shift(0), shift(150), shift(210)],
+    tetradic: [shift(0), shift(90), shift(180), shift(270)],
+  };
+}
+
+export interface PaletteScaleStep {
+  stop: number;
+  hex: string;
+}
+
+export function generateFullColorScale(hex: string): PaletteScaleStep[] {
+  const rgb = hexToRgb(hex) ?? { r: 79, g: 70, b: 229 };
+  const hsl = rgbToHsl(rgb);
+  const stops: { stop: number; l: number }[] = [
+    { stop: 50, l: 97 },
+    { stop: 100, l: 93 },
+    { stop: 200, l: 86 },
+    { stop: 300, l: 75 },
+    { stop: 400, l: 62 },
+    { stop: 500, l: 50 },
+    { stop: 600, l: 42 },
+    { stop: 700, l: 34 },
+    { stop: 800, l: 25 },
+    { stop: 900, l: 17 },
+    { stop: 950, l: 10 },
+  ];
+
+  return stops.map((item) => ({
+    stop: item.stop,
+    hex: rgbToHex(hslToRgb({ h: hsl.h, s: hsl.s, l: item.l })),
+  }));
 }
 
 function relativeLuminance({ r, g, b }: RgbColor): number {

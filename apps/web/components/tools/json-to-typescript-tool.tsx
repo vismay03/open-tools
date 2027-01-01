@@ -12,7 +12,7 @@ import { CopyButton } from "@/components/tools/copy-button";
 
 export function JsonToTypescriptTool() {
   const [input, setInput] = useState(SAMPLE_JSON);
-  const [rootName, setRootName] = useState("ToolPlatformConfig");
+  const [rootName, setRootName] = useState("OpenToolsConfig");
   const [declarationKind, setDeclarationKind] = useState<"interface" | "type">(
     "interface"
   );

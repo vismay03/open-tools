@@ -14,7 +14,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CopyButton } from "@/components/tools/copy-button";
 
 export function HashGeneratorTool() {
-  const [text, setText] = useState("ToolPlatform — browser-only hashing");
+  const [text, setText] = useState("OpenTools — browser-only hashing");
   const [uppercase, setUppercase] = useState(false);
   const [fileName, setFileName] = useState<string | null>(null);
   const [fileBuffer, setFileBuffer] = useState<ArrayBuffer | null>(null);

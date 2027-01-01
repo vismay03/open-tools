@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { ArrowRight, Cpu, Lock, ShieldCheck, Zap } from "lucide-react";
 import {
   TOOL_CATEGORIES,
@@ -9,11 +10,33 @@ import {
 
 import { CategoryIcon } from "@/components/category-icon";
 import { HomeSearch } from "@/components/home-search";
+import { JsonLd } from "@/components/json-ld";
+import { RecentFavoritesStrip } from "@/components/recent-favorites-strip";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { CATEGORY_ACCENTS, ToolIcon } from "@/components/tool-icon";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import {
+  SITE_DEFAULT_TITLE,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  absoluteUrl,
+  buildPageMetadata,
+} from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: SITE_DEFAULT_TITLE,
+  description: SITE_DESCRIPTION,
+  path: "/",
+  keywords: [
+    "json formatter",
+    "pdf merge",
+    "invoice generator",
+    "color picker",
+    "svg optimizer",
+  ],
+});
 
 const QUICK_PICKS = [
   { label: "JSON Formatter", slug: "json-formatter" },
@@ -27,8 +50,39 @@ export default function Home() {
   const popularTools = getPopularTools();
   const allTools = getPublishedTools();
 
+  const homeJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        name: SITE_NAME,
+        url: absoluteUrl("/"),
+        description: SITE_DESCRIPTION,
+        potentialAction: {
+          "@type": "SearchAction",
+          target: {
+            "@type": "EntryPoint",
+            urlTemplate: `${absoluteUrl("/tools")}?q={search_term_string}`,
+          },
+          "query-input": "required name=search_term_string",
+        },
+      },
+      {
+        "@type": "ItemList",
+        name: "Popular Browser Tools",
+        itemListElement: popularTools.map((tool, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: tool.name,
+          url: absoluteUrl(`/tools/${tool.slug}`),
+        })),
+      },
+    ],
+  };
+
   return (
     <div className="flex min-h-screen flex-col">
+      <JsonLd data={homeJsonLd} />
       <SiteHeader />
 
       <main className="flex-1">
@@ -76,6 +130,8 @@ export default function Home() {
         </section>
 
         <section className="container mx-auto px-4 py-14">
+          <RecentFavoritesStrip />
+
           <div className="mb-6 flex items-center justify-between">
             <div>
               <h2 className="text-2xl font-semibold tracking-tight">
@@ -93,7 +149,7 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {TOOL_CATEGORIES.map((category) => {
               const count = getToolsByCategory(category.slug).length;
               const accent = CATEGORY_ACCENTS[category.slug];
@@ -101,7 +157,7 @@ export default function Home() {
               return (
                 <Link
                   key={category.slug}
-                  href={`/tools?category=${category.slug}`}
+                  href={`/categories/${category.slug}`}
                   className="group"
                 >
                   <Card
@@ -153,7 +209,7 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {popularTools.map((tool) => {
               const accent = CATEGORY_ACCENTS[tool.category];
               return (

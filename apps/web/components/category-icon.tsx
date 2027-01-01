@@ -1,8 +1,10 @@
 import {
+  Briefcase,
   Code2,
   FileStack,
   FileText,
   Image as ImageIcon,
+  Palette,
   Wrench,
 } from "lucide-react";
 import type { ToolCategory } from "@workspace/tool-registry";
@@ -19,6 +21,10 @@ export function CategoryIcon({
       return <Code2 className={className} />;
     case "FileStack":
       return <FileStack className={className} />;
+    case "Briefcase":
+      return <Briefcase className={className} />;
+    case "Palette":
+      return <Palette className={className} />;
     case "Image":
       return <ImageIcon className={className} />;
     case "FileText":
